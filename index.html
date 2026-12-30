@@ -74,6 +74,10 @@
         <svg class="icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>
         Batch Mode
       </button>
+      <button class="tab-btn" data-tab="guide">
+        <svg class="icon tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M9 10h6"/><path d="M9 14h4"/></svg>
+        คู่มือ
+      </button>
     </div>
 
     <!-- ===== CALCULATOR TAB ===== -->
@@ -312,6 +316,95 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- ===== USER GUIDE TAB ===== -->
+    <div id="guide" class="tab-content">
+      <div class="guide-grid">
+        <section class="guide-card guide-card-full">
+          <h2 class="panel-title">1. ภาพรวม &amp; สูตรการคำนวณ</h2>
+          <p class="guide-text">
+            แอป <strong>RAW → PV Calculator</strong> ใช้แปลงค่าสัญญาณ <strong>RAW (%)</strong> (0–100%) จากหน้าจอ DCS Yokogawa ให้เป็นค่าทางวิศวกรรมจริง (<strong>PV</strong>) รองรับสัญญาณ 2 ประเภท:
+          </p>
+          <div class="guide-formula-list">
+            <div class="guide-formula-item">
+              <span class="signal-badge linear">LIN</span>
+              <div>
+                <strong>Linear (สัญญาณทั่วไป: PC, TC, LC, FT แบบ Linear)</strong>
+                <div class="guide-code">PV = SVL + (RAW% ÷ 100) × (SVH − SVL)</div>
+              </div>
+            </div>
+            <div class="guide-formula-item">
+              <span class="signal-badge sqrt">SQRT</span>
+              <div>
+                <strong>Sqrt — Orifice Flow (เช่น FC-2601, FC-1800)</strong>
+                <div class="guide-code">PV = SVL + √(RAW% ÷ 100) × (SVH − SVL)</div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-table-wrapper">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th class="text-right">RAW (%)</th>
+                  <th class="text-right">Linear (% ของ Span)</th>
+                  <th class="text-right">Sqrt / Orifice (% ของ Span)</th>
+                  <th>หมายเหตุ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-right td-mono">0%</td><td class="text-right td-mono">0%</td><td class="text-right td-mono">0%</td><td>ต่ำสุด (SVL)</td></tr>
+                <tr><td class="text-right td-mono">25%</td><td class="text-right td-mono">25%</td><td class="text-right td-mono">50%</td><td>√0.25 = 0.50</td></tr>
+                <tr><td class="text-right td-mono">60%</td><td class="text-right td-mono">60%</td><td class="text-right td-mono">77.46%</td><td>√0.60 ≈ 0.7746</td></tr>
+                <tr><td class="text-right td-mono">100%</td><td class="text-right td-mono">100%</td><td class="text-right td-mono">100%</td><td>สูงสุด (SVH)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-card">
+          <h2 class="panel-title">2. วิธีใช้แท็บ Calculator</h2>
+          <ol class="guide-list">
+            <li>ค้นหาและเลือก Tag จากช่อง <strong>เลือก Tag จาก Library</strong> (ระบบจะเติม SVH, SVL, Unit และ Signal Type ให้เอง) หรือกรอกค่าเองก็ได้</li>
+            <li>ตรวจสอบช่อง <strong>Signal Type</strong> — เลือก <code>Linear</code> สำหรับทั่วไป หรือ <code>Sqrt (Orifice Flow)</code> สำหรับ Orifice Flow</li>
+            <li>หากค่า <strong>SVL ติดลบ</strong> (เช่น -20 หรือ -600) กดปุ่ม <strong>±</strong> ด้านหน้าช่อง หรือใช้แถบสลับเครื่องหมายที่ลอยเหนือคีย์บอร์ดบนมือถือ</li>
+            <li>กรอกค่า <strong>RAW Value (%)</strong> แล้วกด Enter หรือปุ่ม <strong>คำนวณ PV</strong></li>
+            <li>ดูผลลัพธ์, สูตรที่ใช้จริง และตาราง <strong>Quick Reference</strong> (0–100%) ด้านล่าง — เมื่อสลับ Signal Type ระบบจะคำนวณใหม่ให้ทันที</li>
+          </ol>
+        </section>
+
+        <section class="guide-card">
+          <h2 class="panel-title">3. วิธีใช้แท็บ Tag Library</h2>
+          <ol class="guide-list">
+            <li>กดปุ่ม <strong>เพิ่ม Tag</strong> เพื่อบันทึก Tag ประจำเครื่อง (Tag Name, Description, SVH, SVL, Unit และ Signal Type)</li>
+            <li>สำหรับ <strong>FC-2601</strong> และ <strong>FC-1800</strong> ให้กดปุ่มแก้ไข (ดินสอ) แล้วเลือก Signal Type เป็น <strong>Sqrt — Orifice Flow</strong> จากนั้นกดบันทึก</li>
+            <li>ตารางจะแสดงป้าย <span class="signal-badge sqrt">SQRT</span> หรือ <span class="signal-badge linear">LIN</span> เพื่อแยกประเภทได้ทันที</li>
+            <li>กดปุ่ม ▶ (ใช้ใน Calculator) เพื่อส่งค่า Tag ไปคำนวณต่อในแท็บแรกได้ในคลิกเดียว</li>
+            <li>รองรับ <strong>Export / Import CSV</strong> (คอลัมน์: <code>Tag Name, Description, SVH, SVL, Unit, Signal Type</code>) — ไฟล์ CSV เก่าแบบ 5 คอลัมน์นำเข้าได้ปกติ (default เป็น Linear)</li>
+          </ol>
+          <p class="guide-note">💡 ข้อมูล Tag Library เก็บอยู่ในเครื่องของคุณ (<code>localStorage</code>) หากย้ายเครื่องแนะนำ Export CSV เก็บสำรองไว้ค่ะ</p>
+        </section>
+
+        <section class="guide-card">
+          <h2 class="panel-title">4. วิธีใช้แท็บ Batch Mode</h2>
+          <ol class="guide-list">
+            <li>เลือก Tag หรือกรอกค่า <strong>SVH</strong>, <strong>SVL</strong>, <strong>Unit</strong> และ <strong>Signal Type</strong></li>
+            <li>วางค่า <strong>RAW (%)</strong> หลายค่าในกล่องข้อความ — ใส่ทีละบรรทัด หรือคั่นด้วยเครื่องหมาย comma (<code>,</code>)</li>
+            <li>กดปุ่ม <strong>คำนวณทั้งหมด</strong> — ตารางจะแสดงค่า PV และแถบ <strong>Span %</strong> (ในโหมด Sqrt จะแสดง % Flow จริงตามสูตร √)</li>
+            <li>กด <strong>Copy ตาราง</strong> เพื่อนำไปวางใน Excel หรือกด <strong>Export CSV</strong> เพื่อดาวน์โหลดไฟล์ผลลัพธ์</li>
+          </ol>
+        </section>
+
+        <section class="guide-card">
+          <h2 class="panel-title">5. การใช้งาน PWA &amp; การอัปเดต</h2>
+          <ol class="guide-list">
+            <li>แอปนี้เป็น <strong>PWA (Offline-First)</strong> — เปิดใช้งานได้ทั้งบนคอมพิวเตอร์และมือถือ และกดติดตั้งลงหน้าจอหลัก (Add to Home Screen) ได้</li>
+            <li>เมื่อเปิดผ่าน <strong>GCMP Hub</strong> จะเชื่อมโยงไปยังเวอร์ชันล่าสุดบน Cloudflare Workers อัตโนมัติ</li>
+            <li>หากมีการอัปเดตแอปแล้วหน้าจอยังแสดงเวอร์ชันเก่า ให้ปิดแล้วเปิดแอปใหม่ 1 รอบ หรือกด Refresh เพื่อให้ Service Worker โหลดไฟล์ใหม่</li>
+            <li>สลับโหมด <strong>สว่าง / มืด</strong> ได้จากปุ่มไอคอนพระอาทิตย์ / พระจันทร์ที่มุมขวาบน</li>
+          </ol>
+        </section>
       </div>
     </div>
   </div>

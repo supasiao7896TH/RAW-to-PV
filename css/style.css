@@ -5,27 +5,27 @@
 
 /* ===== TOKENS — LIGHT (default) ===== */
 :root {
-  --ground:       #F7F8F7;
+  --ground:       #EEF1F0;
   --surface:      #FFFFFF;
-  --surface-sunk: #EFF2F1;
-  --line:         #D8DEDC;
-  --line-strong:  #B6C0BD;
-  --ink:          #16211F;
-  --ink-mid:      #4A5754;
-  --ink-soft:     #788481;
+  --surface-sunk: #E6EBE9;
+  --line:         #BFC9C6;
+  --line-strong:  #8E9D98;
+  --ink:          #0F1716;
+  --ink-mid:      #31403D;
+  --ink-soft:     #52605C;
 
-  --teal-deep:    #0B4F4A;
-  --teal-signal:  #12857C;
-  --teal-wash:    #E6EFED;
-  --brass:        #8A6D28;
-  --brass-wash:   #F3EEE0;
+  --teal-deep:    #073D39;
+  --teal-signal:  #0E6F67;
+  --teal-wash:    #DCEAE7;
+  --brass:        #6E5418;
+  --brass-wash:   #F0E7D0;
 
-  --ok:      #2F7D4F; --ok-wash:   #E7F1EB;
-  --warn:    #9A6410; --warn-wash: #F6EEDF;
-  --crit:    #A93226; --crit-wash: #F7E9E7;
+  --ok:      #1F6A3F; --ok-wash:   #DFF0E5;
+  --warn:    #82510A; --warn-wash: #F5E7CE;
+  --crit:    #92251B; --crit-wash: #F6E0DD;
 
-  --press:  rgba(11,79,74,.13);
-  --shadow: 0 1px 2px rgba(22,33,31,.05), 0 4px 14px rgba(22,33,31,.045);
+  --press:  rgba(7,61,57,.16);
+  --shadow: 0 1px 3px rgba(15,23,22,.08), 0 4px 14px rgba(15,23,22,.07);
 
   --r-sm:   4px;
   --r-md:   6px;
@@ -41,53 +41,53 @@
 /* ===== TOKENS — DARK ตามระบบเครื่อง (guard ให้ [data-theme=light] ชนะได้) ===== */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground:       #0D1414;
-    --surface:      #141D1C;
-    --surface-sunk: #0A1010;
-    --line:         #26332F;
-    --line-strong:  #3A4A45;
-    --ink:          #E4EAE8;
-    --ink-mid:      #A3B0AC;
-    --ink-soft:     #71807B;
+    --ground:       #090F0F;
+    --surface:      #121B1A;
+    --surface-sunk: #080D0D;
+    --line:         #344641;
+    --line-strong:  #4F655F;
+    --ink:          #F0F5F3;
+    --ink-mid:      #C0CCC8;
+    --ink-soft:     #94A5A0;
 
-    --teal-deep:    #4FC7BC;
-    --teal-signal:  #35B3A7;
-    --teal-wash:    #102624;
-    --brass:        #D6B76A;
-    --brass-wash:   #241E10;
+    --teal-deep:    #5AD6CB;
+    --teal-signal:  #3DC4B7;
+    --teal-wash:    #122E2B;
+    --brass:        #E6C879;
+    --brass-wash:   #2B2310;
 
-    --ok:      #58BC82; --ok-wash:   #12241A;
-    --warn:    #D9A441; --warn-wash: #241B0C;
-    --crit:    #E2705F; --crit-wash: #2A1512;
+    --ok:      #67CC91; --ok-wash:   #122A1C;
+    --warn:    #E6B24E; --warn-wash: #2B200D;
+    --crit:    #F08070; --crit-wash: #311714;
 
-    --press:  rgba(79,199,188,.16);
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+    --press:  rgba(90,214,203,.18);
+    --shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.38);
   }
 }
 
 /* ===== TOKENS — DARK ที่ผู้ใช้เลือกเอง (ต้องชนะ prefers-color-scheme เสมอ) ===== */
 :root[data-theme="dark"] {
-  --ground:       #0D1414;
-  --surface:      #141D1C;
-  --surface-sunk: #0A1010;
-  --line:         #26332F;
-  --line-strong:  #3A4A45;
-  --ink:          #E4EAE8;
-  --ink-mid:      #A3B0AC;
-  --ink-soft:     #71807B;
+  --ground:       #090F0F;
+  --surface:      #121B1A;
+  --surface-sunk: #080D0D;
+  --line:         #344641;
+  --line-strong:  #4F655F;
+  --ink:          #F0F5F3;
+  --ink-mid:      #C0CCC8;
+  --ink-soft:     #94A5A0;
 
-  --teal-deep:    #4FC7BC;
-  --teal-signal:  #35B3A7;
-  --teal-wash:    #102624;
-  --brass:        #D6B76A;
-  --brass-wash:   #241E10;
+  --teal-deep:    #5AD6CB;
+  --teal-signal:  #3DC4B7;
+  --teal-wash:    #122E2B;
+  --brass:        #E6C879;
+  --brass-wash:   #2B2310;
 
-  --ok:      #58BC82; --ok-wash:   #12241A;
-  --warn:    #D9A441; --warn-wash: #241B0C;
-  --crit:    #E2705F; --crit-wash: #2A1512;
+  --ok:      #67CC91; --ok-wash:   #122A1C;
+  --warn:    #E6B24E; --warn-wash: #2B200D;
+  --crit:    #F08070; --crit-wash: #311714;
 
-  --press:  rgba(79,199,188,.16);
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  --press:  rgba(90,214,203,.18);
+  --shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.38);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -598,6 +598,7 @@ textarea { resize: vertical; line-height: 1.6; }
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   padding: 24px;
+  box-shadow: var(--shadow);
 }
 
 /* ===== RESULT CARD ===== */
@@ -902,6 +903,7 @@ textarea { resize: vertical; line-height: 1.6; }
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   padding: 24px;
+  box-shadow: var(--shadow);
 }
 
 .result-count {
@@ -1146,7 +1148,7 @@ textarea { resize: vertical; line-height: 1.6; }
 }
 
 .aicoder-badge-strip img {
-  height: 26px;
+  height: 34px;
   width: auto;
   display: block;
 }
@@ -1165,6 +1167,138 @@ textarea { resize: vertical; line-height: 1.6; }
     box-shadow: 0 1px 2px rgba(22,33,31,.06), 0 4px 14px rgba(22,33,31,.05);
     z-index: 60;
   }
+}
+
+/* ===== USER GUIDE ===== */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .guide-grid { grid-template-columns: 1fr; }
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+
+.guide-card-full {
+  grid-column: 1 / -1;
+}
+
+.guide-text {
+  font-size: 0.92rem;
+  color: var(--ink-mid);
+  margin-bottom: 14px;
+}
+
+.guide-formula-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+  .guide-formula-list { grid-template-columns: 1fr; }
+}
+
+.guide-formula-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.guide-code {
+  font-family: var(--font-data);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brass);
+  margin-top: 4px;
+}
+
+.guide-table-wrapper {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow-x: auto;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.guide-table th {
+  padding: 9px 14px;
+  background: var(--surface-sunk);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  text-align: left;
+  font-weight: 600;
+}
+
+.guide-table td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-mid);
+}
+
+.guide-table tbody tr:last-child td { border-bottom: none; }
+
+.td-mono {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guide-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+}
+
+.guide-list strong { color: var(--ink); }
+
+.guide-list code,
+.guide-note code {
+  font-family: var(--font-data);
+  font-size: 0.82rem;
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 1px 6px;
+  color: var(--teal-deep);
+}
+
+.guide-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--brass-wash);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  border-radius: var(--r-md);
+  font-size: 0.84rem;
+  color: var(--ink);
 }
 
 /* ===== MOTION ===== */

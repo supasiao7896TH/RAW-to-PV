@@ -162,7 +162,38 @@ header h1 {
 .header-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
+}
+
+.header-brand-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F5FB;
+  border: 1px solid #E5DFF5;
+  border-radius: var(--r-md);
+  padding: 4px 10px;
+}
+
+.header-brand-badge img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .header-brand-badge img {
+    height: 40px;
+  }
+  .header-formula {
+    order: 3;
+    width: 100%;
+  }
 }
 
 .header-formula {
@@ -1135,39 +1166,6 @@ textarea { resize: vertical; line-height: 1.6; }
 ::-webkit-scrollbar-track { background: var(--ground); }
 ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: var(--r-sm); }
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
-
-/* ===== A(i)CODER BRAND BADGE — พื้นสว่างคงที่ #F7F5FB เสมอ ไม่ตามธีมแอป ===== */
-.aicoder-badge-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px 0;
-  margin-top: 8px;
-  background: #F7F5FB;
-  border-top: 1px solid #E5DFF5;
-}
-
-.aicoder-badge-strip img {
-  height: 34px;
-  width: auto;
-  display: block;
-}
-
-@media (min-width: 768px) {
-  .aicoder-badge-strip {
-    position: fixed;
-    bottom: 16px;
-    right: 16px;
-    left: auto;
-    width: auto;
-    margin-top: 0;
-    padding: 8px 14px;
-    border: 1px solid #E5DFF5;
-    border-radius: var(--r-md);
-    box-shadow: 0 1px 2px rgba(22,33,31,.06), 0 4px 14px rgba(22,33,31,.05);
-    z-index: 60;
-  }
-}
 
 /* ===== USER GUIDE ===== */
 .guide-grid {

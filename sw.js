@@ -1,4 +1,4 @@
-const CACHE = 'raw-to-pv-v7';
+const CACHE = 'raw-to-pv-v8';
 const ASSETS = [
   '.',
   'index.html',

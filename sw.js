@@ -1,4 +1,4 @@
-const CACHE = 'raw-to-pv-v8';
+const CACHE = 'raw-to-pv-v9';
 const ASSETS = [
   '.',
   'index.html',
@@ -7,7 +7,8 @@ const ASSETS = [
   'manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'icons/aicoder-badge.svg'
+  'icons/aicoder-badge.svg',
+  'icons/aicoder-badge-dark.svg'
 ];
 
 self.addEventListener('install', e => {

@@ -4,11 +4,14 @@
   "description": "แปลงค่า RAW% เป็น PV จริงสำหรับ DCS Yokogawa รองรับ Tag Library และ Batch Mode",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#F7F8F7",
-  "theme_color": "#F7F8F7",
+  "background_color": "#EDF4FF",
+  "theme_color": "#1D4ED8",
   "orientation": "any",
   "lang": "th",
-  "categories": ["utilities", "productivity"],
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",

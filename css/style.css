@@ -3,29 +3,29 @@
    Light-first (default) · Dark via prefers-color-scheme · [data-theme] override
    ============================================================ */
 
-/* ===== TOKENS — LIGHT (default) ===== */
+/* ===== TOKENS — LIGHT (default: Sky / White / Ink Blue) ===== */
 :root {
-  --ground:       #EEF1F0;
+  --ground:       #EDF4FF;
   --surface:      #FFFFFF;
-  --surface-sunk: #E6EBE9;
-  --line:         #BFC9C6;
-  --line-strong:  #8E9D98;
-  --ink:          #0F1716;
-  --ink-mid:      #31403D;
-  --ink-soft:     #52605C;
+  --surface-sunk: #F4F8FF;
+  --line:         #BFD3EE;
+  --line-strong:  #8FB1DC;
+  --ink:          #0F172A;
+  --ink-mid:      #334155;
+  --ink-soft:     #475569;
 
-  --teal-deep:    #073D39;
-  --teal-signal:  #0E6F67;
-  --teal-wash:    #DCEAE7;
-  --brass:        #6E5418;
-  --brass-wash:   #F0E7D0;
+  --teal-deep:    #1D4ED8;
+  --teal-signal:  #2563EB;
+  --teal-wash:    #DBEAFE;
+  --brass:        #8A6410;
+  --brass-wash:   #FEF3C7;
 
-  --ok:      #1F6A3F; --ok-wash:   #DFF0E5;
-  --warn:    #82510A; --warn-wash: #F5E7CE;
-  --crit:    #92251B; --crit-wash: #F6E0DD;
+  --ok:      #15803D; --ok-wash:   #DCFCE7;
+  --warn:    #A16207; --warn-wash: #FEF9C3;
+  --crit:    #B91C1C; --crit-wash: #FEE2E2;
 
-  --press:  rgba(7,61,57,.16);
-  --shadow: 0 1px 3px rgba(15,23,22,.08), 0 4px 14px rgba(15,23,22,.07);
+  --press:  rgba(29,78,216,.12);
+  --shadow: 0 2px 4px rgba(15,23,42,.06), 0 8px 22px rgba(29,78,216,.09);
 
   --r-sm:   4px;
   --r-md:   6px;
@@ -41,53 +41,53 @@
 /* ===== TOKENS — DARK ตามระบบเครื่อง (guard ให้ [data-theme=light] ชนะได้) ===== */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground:       #090F0F;
-    --surface:      #121B1A;
-    --surface-sunk: #080D0D;
-    --line:         #344641;
-    --line-strong:  #4F655F;
-    --ink:          #F0F5F3;
-    --ink-mid:      #C0CCC8;
-    --ink-soft:     #94A5A0;
+    --ground:       #081020;
+    --surface:      #0F1B33;
+    --surface-sunk: #0A1427;
+    --line:         #23385F;
+    --line-strong:  #355288;
+    --ink:          #F1F5F9;
+    --ink-mid:      #CBD5E1;
+    --ink-soft:     #94A3B8;
 
-    --teal-deep:    #5AD6CB;
-    --teal-signal:  #3DC4B7;
-    --teal-wash:    #122E2B;
-    --brass:        #E6C879;
-    --brass-wash:   #2B2310;
+    --teal-deep:    #60A5FA;
+    --teal-signal:  #3B82F6;
+    --teal-wash:    #172B4F;
+    --brass:        #FCD34D;
+    --brass-wash:   #2E2410;
 
-    --ok:      #67CC91; --ok-wash:   #122A1C;
-    --warn:    #E6B24E; --warn-wash: #2B200D;
-    --crit:    #F08070; --crit-wash: #311714;
+    --ok:      #4ADE80; --ok-wash:   #102A1E;
+    --warn:    #FACC15; --warn-wash: #2B240E;
+    --crit:    #F87171; --crit-wash: #30161B;
 
-    --press:  rgba(90,214,203,.18);
-    --shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.38);
+    --press:  rgba(96,165,250,.18);
+    --shadow: 0 2px 6px rgba(0,0,0,.48), 0 8px 24px rgba(0,0,0,.36);
   }
 }
 
 /* ===== TOKENS — DARK ที่ผู้ใช้เลือกเอง (ต้องชนะ prefers-color-scheme เสมอ) ===== */
 :root[data-theme="dark"] {
-  --ground:       #090F0F;
-  --surface:      #121B1A;
-  --surface-sunk: #080D0D;
-  --line:         #344641;
-  --line-strong:  #4F655F;
-  --ink:          #F0F5F3;
-  --ink-mid:      #C0CCC8;
-  --ink-soft:     #94A5A0;
+  --ground:       #081020;
+  --surface:      #0F1B33;
+  --surface-sunk: #0A1427;
+  --line:         #23385F;
+  --line-strong:  #355288;
+  --ink:          #F1F5F9;
+  --ink-mid:      #CBD5E1;
+  --ink-soft:     #94A3B8;
 
-  --teal-deep:    #5AD6CB;
-  --teal-signal:  #3DC4B7;
-  --teal-wash:    #122E2B;
-  --brass:        #E6C879;
-  --brass-wash:   #2B2310;
+  --teal-deep:    #60A5FA;
+  --teal-signal:  #3B82F6;
+  --teal-wash:    #172B4F;
+  --brass:        #FCD34D;
+  --brass-wash:   #2E2410;
 
-  --ok:      #67CC91; --ok-wash:   #122A1C;
-  --warn:    #E6B24E; --warn-wash: #2B200D;
-  --crit:    #F08070; --crit-wash: #311714;
+  --ok:      #4ADE80; --ok-wash:   #102A1E;
+  --warn:    #FACC15; --warn-wash: #2B240E;
+  --crit:    #F87171; --crit-wash: #30161B;
 
-  --press:  rgba(90,214,203,.18);
-  --shadow: 0 2px 4px rgba(0,0,0,.5), 0 6px 20px rgba(0,0,0,.38);
+  --press:  rgba(96,165,250,.18);
+  --shadow: 0 2px 6px rgba(0,0,0,.48), 0 8px 24px rgba(0,0,0,.36);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -112,8 +112,10 @@ body {
 /* ===== HEADER ===== */
 header {
   background: var(--surface);
+  border-top: 4px solid var(--teal-deep);
   border-bottom: 1px solid var(--line);
-  padding: 14px 24px;
+  box-shadow: 0 2px 10px rgba(29,78,216,.06);
+  padding: 12px 24px;
   position: sticky;
   top: 0;
   z-index: 100;

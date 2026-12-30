@@ -111,14 +111,35 @@ body {
 
 /* ===== HEADER ===== */
 header {
-  background: var(--surface);
-  border-top: 4px solid var(--teal-deep);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 10px rgba(29,78,216,.06);
-  padding: 12px 24px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8F1FF 100%);
+  border-top: 5px solid var(--teal-deep);
+  border-bottom: 2px solid #93B8EA;
+  box-shadow: 0 4px 16px rgba(29,78,216,.14);
+  padding: 14px 24px;
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) header {
+    background: linear-gradient(180deg, #132240 0%, #0D182E 100%);
+    border-bottom-color: #3B5D99;
+    box-shadow: 0 4px 18px rgba(0,0,0,.45);
+  }
+  :root:not([data-theme="light"]) header h1 {
+    color: #93C5FD;
+  }
+}
+
+:root[data-theme="dark"] header {
+  background: linear-gradient(180deg, #132240 0%, #0D182E 100%);
+  border-bottom-color: #3B5D99;
+  box-shadow: 0 4px 18px rgba(0,0,0,.45);
+}
+
+:root[data-theme="dark"] header h1 {
+  color: #93C5FD;
 }
 
 .header-content {
@@ -138,25 +159,26 @@ header {
 }
 
 .header-icon {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   color: var(--teal-deep);
-  stroke-width: 1.6;
+  stroke-width: 2;
 }
 
 header h1 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--teal-deep);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #1E3A8A;
   letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .header-sub {
   font-family: var(--font-ui);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: var(--ink-soft);
-  letter-spacing: .03em;
+  color: var(--ink-mid);
+  letter-spacing: .02em;
   margin-top: 2px;
 }
 
@@ -208,10 +230,11 @@ header h1 {
 
 .header-formula {
   background: var(--brass-wash);
-  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--brass) 50%, transparent);
   border-radius: var(--r-md);
   padding: 7px 14px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .formula-label {

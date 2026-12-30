@@ -32,8 +32,8 @@
   --r-lg:   10px;
   --r-pill: 999px;
 
-  --font-ui:   'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
-  --font-data: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-ui:   'Noto Sans Thai', system-ui, sans-serif;
+  --font-data: 'Noto Sans Thai', system-ui, sans-serif;
 
   --transition: 0.16s ease;
 }
@@ -152,13 +152,12 @@ header h1 {
 }
 
 .header-sub {
-  font-family: var(--font-data);
-  font-size: 0.72rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  margin-top: 3px;
+  letter-spacing: .03em;
+  margin-top: 2px;
 }
 
 .header-right {
@@ -328,12 +327,11 @@ header h1 {
 
 /* ===== PANEL TITLE ===== */
 .panel-title {
-  font-family: var(--font-data);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: .14em;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+  letter-spacing: .02em;
   margin-bottom: 18px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
@@ -356,13 +354,12 @@ header h1 {
 
 label {
   display: block;
-  font-family: var(--font-data);
-  font-size: 0.7rem;
-  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-mid);
   margin-bottom: 6px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .1em;
+  font-weight: 600;
+  letter-spacing: .01em;
 }
 
 .label-hint {

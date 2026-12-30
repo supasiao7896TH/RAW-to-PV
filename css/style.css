@@ -344,6 +344,54 @@ header h1 {
   color: var(--ground);
 }
 
+.tab-btn-guide {
+  background: var(--brass-wash);
+  color: var(--brass);
+  border: 1.5px solid color-mix(in srgb, var(--brass) 55%, transparent);
+  font-weight: 700;
+}
+
+.tab-btn-guide:hover {
+  background: color-mix(in srgb, var(--brass) 16%, var(--brass-wash));
+  color: var(--brass);
+  border-color: var(--brass);
+}
+
+.tab-btn-guide.active {
+  background: var(--teal-deep);
+  color: var(--ground);
+  border-color: var(--teal-deep);
+}
+
+.guide-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: var(--r-pill);
+  background: var(--brass);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .guide-chip {
+    color: #081020;
+  }
+}
+
+:root[data-theme="dark"] .guide-chip {
+  color: #081020;
+}
+
+.tab-btn-guide.active .guide-chip {
+  background: rgba(255,255,255,0.25);
+  color: var(--ground);
+}
+
 /* ===== TAB CONTENT ===== */
 .tab-content { display: none; }
 .tab-content.active { display: block; }

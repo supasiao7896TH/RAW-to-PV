@@ -2,7 +2,8 @@
 
 /* ============================================================
    RAW → PV Calculator – DCS Yokogawa
-   Formula: PV = SVL + (RAW% / 100) × (SVH − SVL)
+   Linear: PV = SVL + (RAW% / 100) × (SVH − SVL)
+   Sqrt (Orifice Flow): PV = SVL + √(RAW% / 100) × (SVH − SVL)
    ============================================================ */
 
 // ──────────────────────────────────────────────
@@ -33,8 +34,15 @@ function nextId() {
 // ──────────────────────────────────────────────
 // CORE CALCULATION
 // ──────────────────────────────────────────────
-function calcPV(rawPct, svh, svl) {
-  return svl + (rawPct / 100) * (svh - svl);
+function normalizeSignalType(val) {
+  const s = String(val || '').trim().toLowerCase();
+  return (s === 'sqrt' || s === 'orifice') ? 'sqrt' : 'linear';
+}
+
+function calcPV(rawPct, svh, svl, signalType = 'linear') {
+  const mode = normalizeSignalType(signalType);
+  const ratio = mode === 'sqrt' ? Math.sqrt(rawPct / 100) : (rawPct / 100);
+  return svl + ratio * (svh - svl);
 }
 
 // Parse SVL from text input — allows negative like -600
@@ -170,10 +178,12 @@ function setupTagSearch(inputId, dropdownId, onSelect) {
       dropdown.innerHTML = '<div class="dropdown-empty">ไม่พบ tag ที่ตรงกัน</div>';
     } else {
       filtered.slice(0, 20).forEach(t => {
+        const mode = normalizeSignalType(t.signalType);
+        const badge = mode === 'sqrt' ? ' <span class="signal-badge sqrt">SQRT</span>' : '';
         const item = document.createElement('div');
         item.className = 'dropdown-item';
         item.innerHTML = `
-          <span class="dropdown-tag-name">${escHtml(t.name)}</span>
+          <span class="dropdown-tag-name">${escHtml(t.name)}${badge}</span>
           <span class="dropdown-tag-info">
             SVH: ${t.svh} / SVL: ${t.svl}<br>
             <small>${escHtml(t.unit || '')} ${t.description ? '· ' + escHtml(t.description) : ''}</small>
@@ -207,23 +217,32 @@ function setupTagSearch(inputId, dropdownId, onSelect) {
 // CALCULATOR TAB
 // ──────────────────────────────────────────────
 setupTagSearch('calc-tag-search', 'calc-tag-dropdown', tag => {
-  document.getElementById('calc-tag-name').value = tag.name;
-  document.getElementById('calc-svh').value       = tag.svh;
-  document.getElementById('calc-svl').value       = tag.svl;
-  document.getElementById('calc-unit').value      = tag.unit || '';
+  document.getElementById('calc-tag-name').value    = tag.name;
+  document.getElementById('calc-svh').value         = tag.svh;
+  document.getElementById('calc-svl').value         = tag.svl;
+  document.getElementById('calc-unit').value        = tag.unit || '';
+  document.getElementById('calc-signal-type').value = normalizeSignalType(tag.signalType);
 });
 
 document.getElementById('calc-btn').addEventListener('click', runCalc);
 document.getElementById('calc-raw').addEventListener('keydown', e => {
   if (e.key === 'Enter') runCalc();
 });
+document.getElementById('calc-signal-type').addEventListener('change', () => {
+  const rawPct = parseFloat(document.getElementById('calc-raw').value);
+  const svh = parseFloat(document.getElementById('calc-svh').value);
+  if (!isNaN(rawPct) && !isNaN(svh) && rawPct >= 0 && rawPct <= 100) {
+    runCalc();
+  }
+});
 
 function runCalc() {
-  const rawPct   = parseFloat(document.getElementById('calc-raw').value);
-  const svh      = parseFloat(document.getElementById('calc-svh').value);
-  const svl      = parseSVL(document.getElementById('calc-svl').value);
-  const unit     = document.getElementById('calc-unit').value.trim();
-  const tagName  = document.getElementById('calc-tag-name').value.trim();
+  const rawPct     = parseFloat(document.getElementById('calc-raw').value);
+  const svh        = parseFloat(document.getElementById('calc-svh').value);
+  const svl        = parseSVL(document.getElementById('calc-svl').value);
+  const unit       = document.getElementById('calc-unit').value.trim();
+  const tagName    = document.getElementById('calc-tag-name').value.trim();
+  const signalType = normalizeSignalType(document.getElementById('calc-signal-type').value);
 
   const resultDisplay = document.getElementById('result-display');
   const resultEmpty   = document.getElementById('result-empty');
@@ -243,8 +262,9 @@ function runCalc() {
     return;
   }
 
-  const pv   = calcPV(rawPct, svh, svl);
+  const pv   = calcPV(rawPct, svh, svl, signalType);
   const span = svh - svl;
+  const modeLabel = signalType === 'sqrt' ? 'Sqrt (Orifice)' : 'Linear';
 
   resultEmpty.style.display   = 'none';
   resultDisplay.style.display = 'block';
@@ -256,21 +276,23 @@ function runCalc() {
   document.getElementById('result-pv-unit').textContent   = unit;
 
   document.getElementById('result-breakdown').textContent =
-    `RAW = ${rawPct}%  |  SVH = ${svh}  |  SVL = ${svl}  |  Span = ${span}`;
+    `${modeLabel}  |  RAW = ${rawPct}%  |  SVH = ${svh}  |  SVL = ${svl}  |  Span = ${span}`;
 
   document.getElementById('result-formula').textContent =
-    `PV = ${svl} + (${rawPct}/100) × (${svh}−${svl}) = ${formatNum(pv)}`;
+    signalType === 'sqrt'
+      ? `PV = ${svl} + √(${rawPct}/100) × (${svh}−${svl}) = ${formatNum(pv)}`
+      : `PV = ${svl} + (${rawPct}/100) × (${svh}−${svl}) = ${formatNum(pv)}`;
 
-  renderQuickRef(svh, svl, unit);
+  renderQuickRef(svh, svl, unit, signalType);
 }
 
-function renderQuickRef(svh, svl, unit) {
+function renderQuickRef(svh, svl, unit, signalType = 'linear') {
   const wrapper = document.getElementById('quick-ref');
   const rows    = document.getElementById('quick-ref-rows');
 
   const pcts = [0, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100];
   rows.innerHTML = pcts.map(p => {
-    const pv = calcPV(p, svh, svl);
+    const pv = calcPV(p, svh, svl, signalType);
     return `<div class="qr-row">
       <span class="qr-raw">${p}%</span>
       <span class="qr-pv">${formatNum(pv)} ${unit || ''}</span>
@@ -297,6 +319,8 @@ function renderLibrary(query = '') {
   empty.style.display = filtered.length === 0 ? '' : 'none';
 
   filtered.forEach(tag => {
+    const mode = normalizeSignalType(tag.signalType);
+    const badgeLabel = mode === 'sqrt' ? 'SQRT' : 'LIN';
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td class="td-tag-name">${escHtml(tag.name)}</td>
@@ -304,6 +328,7 @@ function renderLibrary(query = '') {
       <td class="td-number text-right">${tag.svh}</td>
       <td class="td-number text-right">${tag.svl}</td>
       <td class="td-unit">${escHtml(tag.unit || '—')}</td>
+      <td class="text-center"><span class="signal-badge ${mode}">${badgeLabel}</span></td>
       <td>
         <div class="td-actions">
           <button class="btn-icon use" data-id="${tag.id}" title="ใช้ใน Calculator"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
@@ -344,11 +369,12 @@ document.getElementById('library-tbody').addEventListener('click', e => {
 
 function switchToCalcWith(tag) {
   document.querySelector('[data-tab="calculator"]').click();
-  document.getElementById('calc-tag-search').value = tag.name;
-  document.getElementById('calc-tag-name').value   = tag.name;
-  document.getElementById('calc-svh').value        = tag.svh;
-  document.getElementById('calc-svl').value        = tag.svl;
-  document.getElementById('calc-unit').value       = tag.unit || '';
+  document.getElementById('calc-tag-search').value  = tag.name;
+  document.getElementById('calc-tag-name').value    = tag.name;
+  document.getElementById('calc-svh').value         = tag.svh;
+  document.getElementById('calc-svl').value         = tag.svl;
+  document.getElementById('calc-unit').value        = tag.unit || '';
+  document.getElementById('calc-signal-type').value = normalizeSignalType(tag.signalType);
   document.getElementById('calc-raw').focus();
 }
 
@@ -365,11 +391,12 @@ document.getElementById('modal-save').addEventListener('click', saveModal);
 function openModal(tag) {
   editingId = tag ? tag.id : null;
   document.getElementById('modal-title').textContent = tag ? 'แก้ไข Tag' : 'เพิ่ม Tag';
-  document.getElementById('modal-tag-name').value  = tag ? tag.name : '';
-  document.getElementById('modal-unit').value       = tag ? (tag.unit || '') : '';
+  document.getElementById('modal-tag-name').value    = tag ? tag.name : '';
+  document.getElementById('modal-unit').value        = tag ? (tag.unit || '') : '';
   document.getElementById('modal-description').value = tag ? (tag.description || '') : '';
-  document.getElementById('modal-svh').value        = tag ? tag.svh : '';
-  document.getElementById('modal-svl').value        = tag ? tag.svl : 0;
+  document.getElementById('modal-svh').value         = tag ? tag.svh : '';
+  document.getElementById('modal-svl').value         = tag ? tag.svl : 0;
+  document.getElementById('modal-signal-type').value = normalizeSignalType(tag ? tag.signalType : 'linear');
   document.getElementById('modal-error').style.display = 'none';
   document.getElementById('modal-overlay').style.display = '';
   document.getElementById('modal-tag-name').focus();
@@ -380,13 +407,14 @@ function closeModal() {
 }
 
 function saveModal() {
-  const name  = document.getElementById('modal-tag-name').value.trim().toUpperCase();
-  const unit  = document.getElementById('modal-unit').value.trim();
-  const desc  = document.getElementById('modal-description').value.trim();
-  const svhRaw = document.getElementById('modal-svh').value;
-  const svh   = parseFloat(svhRaw);
-  const svl   = parseSVL(document.getElementById('modal-svl').value);
-  const errEl = document.getElementById('modal-error');
+  const name       = document.getElementById('modal-tag-name').value.trim().toUpperCase();
+  const unit       = document.getElementById('modal-unit').value.trim();
+  const desc       = document.getElementById('modal-description').value.trim();
+  const svhRaw     = document.getElementById('modal-svh').value;
+  const svh        = parseFloat(svhRaw);
+  const svl        = parseSVL(document.getElementById('modal-svl').value);
+  const signalType = normalizeSignalType(document.getElementById('modal-signal-type').value);
+  const errEl      = document.getElementById('modal-error');
 
   if (!name) { showModalError('กรุณากรอก Tag Name'); return; }
   if (svhRaw === '' || isNaN(svh)) { showModalError('กรุณากรอกค่า SVH'); return; }
@@ -400,9 +428,9 @@ function saveModal() {
 
   if (editingId) {
     const idx = tags.findIndex(t => t.id === editingId);
-    tags[idx] = { ...tags[idx], name, unit, description: desc, svh, svl };
+    tags[idx] = { ...tags[idx], name, unit, description: desc, svh, svl, signalType };
   } else {
-    tags.push({ id: nextId(), name, unit, description: desc, svh, svl });
+    tags.push({ id: nextId(), name, unit, description: desc, svh, svl, signalType });
   }
 
   saveTags();
@@ -435,9 +463,9 @@ document.getElementById('clear-all-btn').addEventListener('click', () => {
 
 function exportCSV() {
   if (tags.length === 0) { toast('ไม่มีข้อมูลให้ export', 'error'); return; }
-  const header = 'Tag Name,Description,SVH,SVL,Unit';
+  const header = 'Tag Name,Description,SVH,SVL,Unit,Signal Type';
   const rows   = tags.map(t =>
-    [t.name, t.description || '', t.svh, t.svl, t.unit || '']
+    [t.name, t.description || '', t.svh, t.svl, t.unit || '', normalizeSignalType(t.signalType)]
       .map(v => `"${String(v).replace(/"/g, '""')}"`)
       .join(',')
   );
@@ -455,12 +483,13 @@ function importCSV(e) {
     lines.slice(1).forEach(line => {
       const cols = parseCSVLine(line);
       if (cols.length < 4) { skipped++; return; }
-      const name = cols[0].trim().toUpperCase();
-      const svh  = parseFloat(cols[2]);
-      const svl  = parseFloat(cols[3]) || 0;
+      const name       = cols[0].trim().toUpperCase();
+      const svh        = parseFloat(cols[2]);
+      const svl        = parseFloat(cols[3]) || 0;
+      const signalType = normalizeSignalType(cols[5]);
       if (!name || isNaN(svh)) { skipped++; return; }
       if (tags.find(t => t.name === name)) { skipped++; return; }
-      tags.push({ id: nextId(), name, description: cols[1] || '', svh, svl, unit: cols[4] || '' });
+      tags.push({ id: nextId(), name, description: cols[1] || '', svh, svl, unit: cols[4] || '', signalType });
       added++;
     });
     saveTags();
@@ -493,19 +522,21 @@ function parseCSVLine(line) {
 // BATCH MODE TAB
 // ──────────────────────────────────────────────
 setupTagSearch('batch-tag-search', 'batch-tag-dropdown', tag => {
-  document.getElementById('batch-svh').value  = tag.svh;
-  document.getElementById('batch-svl').value  = tag.svl;
-  document.getElementById('batch-unit').value = tag.unit || '';
+  document.getElementById('batch-svh').value         = tag.svh;
+  document.getElementById('batch-svl').value         = tag.svl;
+  document.getElementById('batch-unit').value        = tag.unit || '';
+  document.getElementById('batch-signal-type').value = normalizeSignalType(tag.signalType);
 });
 
 document.getElementById('batch-calc-btn').addEventListener('click', runBatch);
 
 function runBatch() {
-  const svhVal  = document.getElementById('batch-svh').value;
-  const svh     = parseFloat(svhVal);
-  const svl     = parseSVL(document.getElementById('batch-svl').value);
-  const unit    = document.getElementById('batch-unit').value.trim();
-  const rawText = document.getElementById('batch-raw-input').value;
+  const svhVal     = document.getElementById('batch-svh').value;
+  const svh        = parseFloat(svhVal);
+  const svl        = parseSVL(document.getElementById('batch-svl').value);
+  const unit       = document.getElementById('batch-unit').value.trim();
+  const rawText    = document.getElementById('batch-raw-input').value;
+  const signalType = normalizeSignalType(document.getElementById('batch-signal-type').value);
 
   if (svhVal === '' || isNaN(svh)) {
     toast('กรุณากรอกค่า SVH', 'error');
@@ -534,13 +565,18 @@ function runBatch() {
     return;
   }
 
-  const span = svh - svl;
+  if (signalType === 'sqrt' && rawValues.some(v => v < 0)) {
+    toast('โหมด Sqrt (Orifice) ไม่รองรับค่า RAW% ติดลบ', 'error');
+    return;
+  }
+
   const tbody = document.getElementById('batch-tbody');
   tbody.innerHTML = '';
 
   rawValues.forEach((rawPct, i) => {
-    const pv       = calcPV(rawPct, svh, svl);
-    const barWidth = Math.min(100, Math.max(0, rawPct));
+    const pv       = calcPV(rawPct, svh, svl, signalType);
+    const spanPct  = signalType === 'sqrt' ? Math.sqrt(rawPct / 100) * 100 : rawPct;
+    const barWidth = Math.min(100, Math.max(0, spanPct));
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td style="color:var(--text-dim);font-size:0.8rem">${i + 1}</td>
@@ -550,15 +586,16 @@ function runBatch() {
       <td>
         <div class="span-bar-wrapper">
           <div class="span-bar" style="width:${barWidth}px;max-width:80px"></div>
-          <span class="span-pct">${rawPct}%</span>
+          <span class="span-pct">${formatNum(spanPct)}%</span>
         </div>
       </td>`;
     tbody.appendChild(tr);
   });
 
-  document.getElementById('batch-empty').style.display         = 'none';
+  document.getElementById('batch-empty').style.display           = 'none';
   document.getElementById('batch-results-wrapper').style.display = '';
-  document.getElementById('batch-result-count').textContent    = `${rawValues.length} รายการ`;
+  document.getElementById('batch-result-count').textContent      =
+    `${rawValues.length} รายการ (${signalType === 'sqrt' ? 'Sqrt' : 'Linear'})`;
 
   toast(`คำนวณ ${rawValues.length} ค่าแล้ว`, 'success');
 }
@@ -568,10 +605,11 @@ document.getElementById('batch-copy-btn').addEventListener('click', () => {
   const rows = document.querySelectorAll('#batch-tbody tr');
   if (rows.length === 0) return;
   const unit = document.getElementById('batch-unit').value.trim();
-  const lines = ['#\tRAW(%)\tPV\tUnit'];
+  const mode = normalizeSignalType(document.getElementById('batch-signal-type').value);
+  const lines = ['#\tRAW(%)\tPV\tUnit\tSignal Type'];
   rows.forEach((tr, i) => {
     const tds = tr.querySelectorAll('td');
-    lines.push(`${i+1}\t${tds[1].textContent.trim()}\t${tds[2].textContent.trim()}\t${unit}`);
+    lines.push(`${i+1}\t${tds[1].textContent.trim()}\t${tds[2].textContent.trim()}\t${unit}\t${mode}`);
   });
   navigator.clipboard.writeText(lines.join('\n')).then(() => {
     toast('คัดลอกแล้ว', 'success');
@@ -583,10 +621,11 @@ document.getElementById('batch-export-btn').addEventListener('click', () => {
   if (rows.length === 0) return;
   const unit = document.getElementById('batch-unit').value.trim();
   const tagName = document.getElementById('batch-tag-search').value.trim();
-  const header = '#,Tag,RAW(%),PV,Unit';
+  const mode = normalizeSignalType(document.getElementById('batch-signal-type').value);
+  const header = '#,Tag,RAW(%),PV,Unit,Signal Type';
   const csvRows = Array.from(rows).map((tr, i) => {
     const tds = tr.querySelectorAll('td');
-    return `${i+1},"${tagName}",${tds[1].textContent.trim()},${tds[2].textContent.trim()},"${unit}"`;
+    return `${i+1},"${tagName}",${tds[1].textContent.trim()},${tds[2].textContent.trim()},"${unit}","${mode}"`;
   });
   downloadFile([header, ...csvRows].join('\n'), 'batch_result.csv', 'text/csv');
   toast('Export สำเร็จ', 'success');
